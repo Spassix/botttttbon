@@ -89,10 +89,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     keyboard = []
     if MINI_APP_URL:
         keyboard.append([InlineKeyboardButton("📋 MENU", web_app=WebAppInfo(url=MINI_APP_URL))])
+    if SNAPCHAT_URL:
+        keyboard.append([InlineKeyboardButton("📞 CONTACT", url=SNAPCHAT_URL)])
     if TELEGRAM_CHANNEL_URL:
         keyboard.append([InlineKeyboardButton("📨 TELEGRAM", url=TELEGRAM_CHANNEL_URL)])
-    if SNAPCHAT_URL:
-        keyboard.append([InlineKeyboardButton("📞 SNAPCHAT", url=SNAPCHAT_URL)])
     reply_markup = InlineKeyboardMarkup(keyboard)
     
     # Message de bienvenue (HTML pour éviter les problèmes de parsing)
