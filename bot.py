@@ -28,10 +28,9 @@ ADMIN_ID = int(os.getenv("ADMIN_ID", 0))
 MINI_APP_URL = os.getenv("MINI_APP_URL")
 TELEGRAM_CHANNEL_URL = os.getenv("TELEGRAM_CHANNEL_URL")
 SNAPCHAT_URL = os.getenv("SNAPCHAT_URL")
-POTATO_URL = os.getenv("POTATO_URL")
 
 # Chemin de l'image (à ajouter dans le dossier)
-IMAGE_PATH = os.getenv("IMAGE_PATH", "mexicain_logo.png")
+IMAGE_PATH = os.getenv("IMAGE_PATH", "bonvieu_logo.png")
 
 # Fichier pour stocker les utilisateurs
 USERS_FILE = os.getenv("USERS_FILE", "users.json")
@@ -90,16 +89,14 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     keyboard = []
     if MINI_APP_URL:
         keyboard.append([InlineKeyboardButton("📋 MENU", web_app=WebAppInfo(url=MINI_APP_URL))])
-    if SNAPCHAT_URL:
-        keyboard.append([InlineKeyboardButton("📞 CONTACT", url=SNAPCHAT_URL)])
     if TELEGRAM_CHANNEL_URL:
         keyboard.append([InlineKeyboardButton("📨 TELEGRAM", url=TELEGRAM_CHANNEL_URL)])
-    if POTATO_URL:
-        keyboard.append([InlineKeyboardButton("🚀 POTATO", url=POTATO_URL)])
+    if SNAPCHAT_URL:
+        keyboard.append([InlineKeyboardButton("📞 SNAPCHAT", url=SNAPCHAT_URL)])
     reply_markup = InlineKeyboardMarkup(keyboard)
     
     # Message de bienvenue (HTML pour éviter les problèmes de parsing)
-    welcome_message = """<b>Bienvenue chez Mexicain59</b>
+    welcome_message = """<b>Bienvenue chez Bonvieu59</b>
 
 Accède facilement à nos services et produits grâce aux boutons ci-dessous
 
@@ -127,7 +124,7 @@ Appuie sur le bouton Contact"""
     except Exception as e:
         logger.error(f"Erreur lors de l'envoi de l'image: {e}")
         # En cas d'erreur, envoyer sans formatage
-        welcome_message_plain = """Bienvenue chez Mexicain59
+        welcome_message_plain = """Bienvenue chez Bonvieu59
 
 Accède facilement à nos services et produits grâce aux boutons ci-dessous
 
@@ -222,7 +219,7 @@ async def broadcast(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Gère la commande /help"""
-    help_text = """<b>📖 Aide - Bot Mexicain59</b>
+    help_text = """<b>📖 Aide - Bot Bonvieu59</b>
 
 <b>Commandes disponibles :</b>
 /start - Afficher le menu principal

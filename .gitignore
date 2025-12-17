@@ -6,7 +6,7 @@ users.json
 
 # Images
 *.png
-!mexicain_logo.png
+!bonvieu_logo.png
 *.jpg
 *.jpeg
 *.gif
